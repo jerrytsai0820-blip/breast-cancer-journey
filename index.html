@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>攜手走過幽谷：乳癌治療與心路歷程</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+    <!-- Chart.js Datalabels Plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js" crossorigin="anonymous"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Markdown Parser for AI responses -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #fdf4ff; /* Very light pink background */
+            color: #1f2937;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+        }
+        .small-chart-container {
+            height: 200px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background-color: #e5e7eb;
+            z-index: 0;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #ec4899, #1e3a8a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .title-gradient {
+            background: linear-gradient(to right, #1d4ed8, #ef4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stage-table th, .stage-table td {
+            border: 1px solid #fbcfe8;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        .se-table th {
+            background-color: #fdf2f8;
+            color: #be185d;
+        }
+        .se-table td {
+            vertical-align: top;
+        }
+        .typing-indicator span {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background-color: #9ca3af;
+            border-radius: 50%;
+            animation: typing 1s infinite;
+            margin: 0 2px;
+        }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .prose p { margin-bottom: 0.5rem; }
+        .prose ul { list-style-type: disc; padding-left: 1.25rem; margin-bottom: 0.5rem; }
+        .calc-table td { padding: 0.5rem; border-bottom: 1px solid #eee; }
+        .calc-table tr:last-child td { border-bottom: none; }
+    </style>
+</head>
+<body class="antialiased bg-gray-50">
+
+    <!-- Header Section -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2 shrink-0">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-pink-500">
+                    <path d="M12.5 2C12.5 2 11.5 2 10.5 3C7 5.5 4 10 4 14C4 17.5 6 19.5 6 19.5L9.5 15L7.5 12.5C7.5 12.5 8 9.5 10 7.5C12 5.5 15 5 15 5C15 5 14.5 9 12 11.5L8.5 16L12 21.5C12 21.5 15.5 18 17.5 14.5C19.5 11 19.5 7 19.5 7C19.5 7 18 3.5 15 2.5C14 2.16667 12.5 2 12.5 2Z" fill="#ec4899" stroke="#db2777" stroke-width="1.5" stroke-linejoin="round"></path>
+                </svg>
+                <h1 class="text-xl md:text-2xl font-black title-gradient">攜手走過幽谷</h1>
+            </div>
+
+            <nav class="hidden xl:flex space-x-6 text-sm font-medium text-gray-600 overflow-x-auto whitespace-nowrap">
+                <a href="#intro" class="hover:text-pink-500 transition">概論與迷思</a>
+                <a href="#types" class="hover:text-pink-500 transition">乳癌亞型分類</a>
+                <a href="#treatment" class="hover:text-pink-500 transition">治療副作用</a>
+                <a href="#insurance" class="hover:text-pink-500 transition font-bold text-teal-600">保險爭議</a>
+                <a href="#reflection" class="hover:text-amber-600 transition font-bold text-amber-600">生命蛻變</a>
+                <a href="#ai-tools" class="hover:text-pink-500 transition text-pink-600 font-bold">AI與試算助手</a>
+            </nav>
+            <button onclick="downloadPage()" class="hidden md:flex items-center gap-2 bg-gray-800 hover:bg-gray-900 text-white text-xs px-3 py-2 rounded-lg transition shadow-sm whitespace-nowrap">
+                📥 下載本頁
+            </button>
+            <div class="xl:hidden text-xs text-gray-500 flex items-center justify-between w-full">
+                <span>(建議使用電腦瀏覽)</span>
+                <button onclick="downloadPage()" class="bg-gray-800 text-white px-2 py-1 rounded">下載</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 space-y-16">
+        <!-- Title Banner -->
+        <section id="intro" class="text-center space-y-4 py-10">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-gray-800 leading-tight">
+                乳癌治療旅程與<br><span class="gradient-text">心態調適分享</span>
+            </h2>
+            <p class="max-w-2xl mx-auto text-lg text-gray-600">
+                這是一場馬拉松，不是百米衝刺。透過正確的知識與杜世興醫師的衛教觀點，我們將恐懼轉化為力量，解析治療、副作用、保險爭議與心靈重建。
+            </p>
+        </section>
+
+        <!-- Myth Busting -->
+        <section class="bg-orange-50 border-l-8 border-orange-300 rounded-r-2xl p-8 shadow-sm my-10">
+            <div class="max-w-4xl mx-auto">
+                <h3 class="text-2xl font-bold text-orange-800 mb-4 flex items-center">
+                    <span class="text-3xl mr-3">💡</span> 迷思破解：選名醫還是選時效？
+                </h3>
+                <p class="text-gray-700 mb-6 leading-relaxed">
+                    確診當下，家屬常陷入「一定要去台大、榮總找名醫」的焦慮。但乳癌治療有其「黃金期」，盲目追求名氣往往伴隨著高昂的等待成本與照顧壓力。
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
+                    <div class="bg-white p-5 rounded-lg shadow-sm border border-orange-100">
+                        <h4 class="font-bold text-orange-900 mb-2">⚖️ 醫療現實面考量</h4>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li><strong class="text-gray-800">標準化：</strong> 全球治療指引一致 (NCCN)。台灣乳癌治療非常成熟，大醫院與區域醫院效果無顯著差異。</li>
+                            <li><strong class="text-gray-800">時效性：</strong> <span class="text-red-600 font-bold">等待是最大的風險。</span>知名大醫院排檢查需 2-3 週，等病床開刀可能需 1-2 個月。癌細胞不會等你。</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-0 rounded-lg shadow-sm overflow-hidden border border-orange-100">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="bg-orange-100 text-orange-900 border-b border-orange-200">
+                                    <th class="p-3 text-left">評估項目</th>
+                                    <th class="p-3 text-left text-gray-600">醫學中心 / 名醫</th>
+                                    <th class="p-3 text-left text-green-800 bg-green-50">區域醫院 / 專責醫師</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-orange-50">
+                                    <td class="p-3 font-bold text-gray-600">等待開刀/檢查</td>
+                                    <td class="p-3 text-red-500">久 (數週~數月)</td>
+                                    <td class="p-3 text-green-700 bg-green-50 font-bold">快 (1-2週內)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-gray-600">治療內容</td>
+                                    <td class="p-3">標準化 (同)</td>
+                                    <td class="p-3 bg-green-50">標準化 (同)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="bg-white border-l-8 border-orange-400 p-6 rounded shadow-md text-center">
+                    <p class="text-2xl font-black text-orange-700 leading-relaxed tracking-wide">
+                        「好的醫生是能詳細解釋病情、且能盡快幫你治療的醫生，<br class="hidden md:block">而不是掛號掛不進去的醫生。」
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subtypes & Matrix -->
+        <section id="types" class="space-y-8">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <h3 class="text-3xl font-bold text-purple-900">乳癌亞型分類及各期別治療建議</h3>
+                <p class="mt-2 text-gray-600">了解敵人類型，才能精準打擊。以下彙整各亞型從原位癌到第4期的治療通則。</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-white p-5 rounded-2xl shadow-md border border-pink-100">
+                        <h4 class="text-base font-bold text-gray-700 mb-2 text-center">台灣乳癌亞型分佈佔比</h4>
+                        <div class="chart-container" style="height: 250px;">
+                            <canvas id="subtypesDoughnutChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow-md border border-pink-100">
+                        <h4 class="text-base font-bold text-gray-700 mb-2 text-center">近5年女性乳癌發生人數趨勢</h4>
+                        <div class="small-chart-container">
+                            <canvas id="incidenceTrendChart"></canvas>
+                        </div>
+                        <p class="text-[10px] text-center text-gray-400 mt-2">呈現逐年上升趨勢 (資料來源: 國健署)</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl shadow-md border border-pink-100">
+                        <h4 class="text-base font-bold text-gray-700 mb-2 text-center">乳癌發生年齡分佈</h4>
+                        <div class="small-chart-container">
+                            <canvas id="ageDistChart"></canvas>
+                        </div>
+                        <p class="text-[10px] text-center text-gray-400 mt-2">45-69歲為發生高峰</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-md border border-pink-100 overflow-x-auto">
+                    <h4 class="text-lg font-bold text-purple-800 mb-4 border-l-4 border-pink-500 pl-3">各亞型 x 各期別治療策略總表</h4>
+                    <table class="w-full text-xs md:text-sm stage-table rounded-lg min-w-[600px] border-collapse">
+                        <thead>
+                            <tr>
+                                <th class="w-[10%] bg-purple-100 text-purple-900 font-bold border border-purple-200">分期</th>
+                                <th class="w-[22%] bg-pink-200 text-pink-900 font-bold border border-pink-300">管腔 A 型<br><span class="font-normal text-[10px] opacity-80 text-pink-800">(ER/PR+, HER2-)</span></th>
+                                <th class="w-[22%] bg-purple-200 text-purple-900 font-bold border border-purple-300">管腔 B 型<br><span class="font-normal text-[10px] opacity-80 text-purple-800">(ER/PR+, HER2-/+, Ki67高)</span></th>
+                                <th class="w-[22%] bg-indigo-100 text-indigo-900 font-bold border border-indigo-200">HER2 陽性<br><span class="font-normal text-[10px] opacity-80 text-indigo-800">(HER2+)</span></th>
+                                <th class="w-[24%] bg-gray-200 text-gray-900 font-bold border border-gray-300">三陰性<br><span class="font-normal text-[10px] opacity-80 text-gray-700">(ER-, PR-, HER2-)</span></th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white">
+                            <tr>
+                                <td class="font-bold bg-gray-50 text-center text-gray-700">0期<br>(原位癌)</td>
+                                <td colspan="4" class="text-center bg-green-50 text-green-900 font-medium border border-pink-100">手術切除 (部分/全切) + (若保乳需放療)。<br>ER陽性者術後可考慮荷爾蒙治療 5 年以降低復發。</td>
+                            </tr>
+                            <tr>
+                                <td class="font-bold bg-gray-50 text-center text-gray-700">第 1 期<br>(早期)</td>
+                                <td class="border border-pink-100 text-gray-800">手術 + 荷爾蒙治療<br><span class="text-gray-500">(通常不需化療)</span></td>
+                                <td class="border border-purple-100 text-gray-800">手術 + 化療(視情況) + 荷爾蒙治療</td>
+                                <td class="border border-indigo-100 text-gray-800">手術 + 化療 + 標靶治療</td>
+                                <td class="border border-gray-200 text-gray-800">手術 + 化療</td>
+                            </tr>
+                            <tr>
+                                <td class="font-bold bg-gray-50 text-center text-gray-700">第 2 期<br>(早期)</td>
+                                <td class="border border-pink-100 text-gray-800">手術 + 荷爾蒙治療<br><span class="text-red-600 font-bold">高風險者需化療</span></td>
+                                <td class="border border-purple-100 text-gray-800">手術 + 化療 + 荷爾蒙治療</td>
+                                <td class="border border-indigo-100 text-gray-800">手術 + 化療 + 標靶治療</td>
+                                <td class="border border-gray-200 text-gray-800">手術 + 化療</td>
+                            </tr>
+                            <tr>
+                                <td class="font-bold bg-gray-50 text-center text-red-600">第 3 期<br>(局部晚期)</td>
+                                <td class="bg-pink-50 border-4 border-pink-300 relative text-gray-800">
+                                    <span class="absolute top-0 right-0 bg-red-500 text-white text-[10px] px-1 rounded-bl">本案</span>
+                                    <strong>手術 + 化療 (必做)</strong><br>+ 放療 + 荷爾蒙 (5-10年)
+                                </td>
+                                <td class="border border-purple-100 text-gray-800">術前輔助化療 + 手術 + 標靶/荷爾蒙</td>
+                                <td class="border border-indigo-100 text-gray-800"><strong>術前輔助治療</strong><br>(化療+雙標靶) 先縮小腫瘤 + 手術</td>
+                                <td class="border border-gray-200 text-gray-800"><strong>術前輔助治療</strong><br>(化療+免疫) 先縮小腫瘤 + 手術</td>
+                            </tr>
+                            <tr>
+                                <td class="font-bold bg-gray-50 text-center text-gray-700">第 4 期<br>(轉移)</td>
+                                <td class="border border-pink-100 text-gray-800">荷爾蒙治療 + CDK4/6抑制劑 (標靶)</td>
+                                <td class="border border-purple-100 text-gray-800">化療 或 荷爾蒙+標靶</td>
+                                <td class="border border-indigo-100 text-gray-800">化療 + 標靶 (雙標靶/ADC藥物)</td>
+                                <td class="border border-gray-200 text-gray-800">化療 + 免疫治療 / ADC藥物</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Treatment Timeline -->
+        <section id="treatment" class="space-y-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <h3 class="text-3xl font-bold text-blue-900">治療與副作用</h3>
+                <p class="mt-2 text-gray-600">這是一條標準化的康復路徑。我們特別標註了每階段可能遇到的生理挑戰，讓您能提前準備。</p>
+            </div>
+            <div class="relative max-w-4xl mx-auto py-8">
+                <div class="timeline-line hidden md:block"></div>
+                <div class="relative flex flex-col md:flex-row items-start mb-12 md:mb-12">
+                    <div class="flex-1 w-full md:w-1/2 md:pr-10 text-center md:text-right mb-4 md:mb-0">
+                        <h4 class="text-xl font-bold text-pink-600">1. 確診與分期檢查</h4>
+                        <p class="text-gray-600 text-sm mt-1">切片、CT、骨掃描</p>
+                    </div>
+                    <div class="w-10 h-10 bg-blue-900 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg border-4 border-white shrink-0 mx-auto md:mx-0">1</div>
+                    <div class="flex-1 w-full md:w-1/2 md:pl-10 text-center md:text-left"></div>
+                </div>
+                <div class="relative flex flex-col md:flex-row items-start mb-12 md:mb-12">
+                    <div class="flex-1 w-full md:w-1/2 md:pr-10 text-center md:text-right hidden md:block"></div>
+                    <div class="w-10 h-10 bg-pink-500 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg border-4 border-white shrink-0 mx-auto md:mx-0">2</div>
+                    <div class="flex-1 w-full md:w-1/2 md:pl-10 text-center md:text-left mt-4 md:mt-0">
+                        <h4 class="text-xl font-bold text-blue-900">2. 手術治療</h4>
+                        <p class="text-gray-600 text-sm mt-1 mb-2">全切除或保留 + 淋巴廓清</p>
+                        <div class="bg-gray-50 border-l-4 border-yellow-400 p-2 text-xs text-left rounded shadow-sm inline-block"><strong>⚠️ 術後照護：</strong><br>傷口引流管照護、淋巴水腫風險</div>
+                    </div>
+                </div>
+                <div class="relative flex flex-col md:flex-row items-start mb-12 md:mb-12">
+                    <div class="flex-1 w-full md:w-1/2 md:pr-10 text-center md:text-right mb-4 md:mb-0">
+                        <h4 class="text-xl font-bold text-pink-600">3. 術後輔助化療</h4>
+                        <p class="text-gray-600 text-sm mt-1 mb-2">小紅莓 + 紫杉醇 (約6個月)</p>
+                        <div class="bg-gray-50 border-r-4 border-red-500 p-2 text-xs text-right rounded shadow-sm inline-block"><strong>⚠️ 常見副作用：</strong><br>噁心嘔吐、嚴重掉髮、白血球下降</div>
+                    </div>
+                    <div class="w-10 h-10 bg-blue-900 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg border-4 border-white shrink-0 mx-auto md:mx-0">3</div>
+                    <div class="flex-1 w-full md:w-1/2 hidden md:block"></div>
+                </div>
+                <div class="relative flex flex-col md:flex-row items-start">
+                    <div class="flex-1 w-full md:w-1/2 hidden md:block"></div>
+                    <div class="w-10 h-10 bg-pink-500 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg border-4 border-white shrink-0 mx-auto md:mx-0">4</div>
+                    <div class="flex-1 w-full md:w-1/2 md:pl-10 text-center md:text-left mt-4 md:mt-0">
+                        <h4 class="text-xl font-bold text-blue-900">4. 放射線 &amp; 荷爾蒙治療</h4>
+                        <p class="text-gray-600 text-sm mt-1 mb-2">電療約25次 / 服藥5-10年</p>
+                        <div class="bg-gray-50 border-l-4 border-purple-500 p-2 text-xs text-left rounded shadow-sm inline-block"><strong>⚠️ 長期影響：</strong><br>放療：皮膚紅腫脫皮<br>荷爾蒙：熱潮紅、骨質疏鬆</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Side Effects Table -->
+        <section class="bg-white rounded-2xl shadow-xl p-6 md:p-8 border border-gray-100">
+            <h3 class="text-2xl font-bold text-blue-900 mb-6 text-center">副作用症狀表列與應對</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm se-table rounded-lg overflow-hidden">
+                    <thead>
+                        <tr><th class="p-3 w-1/5">治療方式</th><th class="p-3 w-2/5">常見副作用症狀</th><th class="p-3 w-2/5">生活照護與飲食重點</th></tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-100">
+                        <tr>
+                            <td class="p-3 font-bold text-gray-700 bg-gray-50">化學治療</td>
+                            <td class="p-3 text-gray-600"><ul class="list-disc list-inside space-y-1"><li><strong>噁心嘔吐</strong></li><li><strong>口腔黏膜炎</strong></li><li>白血球下降</li></ul></td>
+                            <td class="p-3 text-gray-600"><ul class="list-disc list-inside space-y-1"><li>少量多餐</li><li>軟質、涼性食物</li><li><strong>高蛋白飲食</strong></li></ul></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-bold text-gray-700 bg-gray-50">荷爾蒙治療</td>
+                            <td class="p-3 text-gray-600"><ul class="list-disc list-inside space-y-1"><li><strong>類更年期症狀</strong></li><li>骨質疏鬆</li></ul></td>
+                            <td class="p-3 text-gray-600"><ul class="list-disc list-inside space-y-1"><li>穿著透氣衣物</li><li>補充<strong>鈣質與維生素 D</strong></li><li>負重運動</li></ul></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-bold text-gray-700 bg-gray-50">放射線治療</td>
+                            <td class="p-3 text-gray-600"><ul class="list-disc list-inside space-y-1"><li>皮膚紅腫、變黑</li><li>疲倦感</li></ul></td>
+                            <td class="p-3 text-gray-600"><ul class="list-disc list-inside space-y-1"><li>穿著寬鬆棉質衣物</li><li>溫和保濕</li></ul></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Stress Factors -->
+        <section class="bg-white rounded-2xl shadow-xl p-8 border border-gray-100 mt-8">
+            <h3 class="text-2xl font-bold text-blue-900 mb-6 text-center">身心壓力與心靈重建</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div>
+                    <h4 class="text-lg font-bold text-gray-700 mb-4 text-center">病患心理壓力來源</h4>
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="stressChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-orange-50 border-l-4 border-orange-400 p-6 rounded-r-lg space-y-4">
+                    <h4 class="text-xl font-bold text-orange-800 flex items-center"><span class="mr-2">🫂</span> 給陪伴者 (家屬) 的話</h4>
+                    <p class="text-sm text-gray-700 leading-relaxed">照顧者往往是「隱形的第二病人」。在全心照顧家人的同時，您是否也忽略了自己的感受？</p>
+                    <div class="space-y-3 mt-4">
+                        <div class="bg-white p-3 rounded shadow-sm"><h5 class="font-bold text-orange-700 text-sm">1. 覺察「共情疲勞」</h5><p class="text-xs text-gray-600 mt-1">當您感到易怒、失眠時，請適時按下暫停鍵。</p></div>
+                        <div class="bg-white p-3 rounded shadow-sm"><h5 class="font-bold text-orange-700 text-sm">2. 建立「Me Time」</h5><p class="text-xs text-gray-600 mt-1">每週預留時間完全屬於自己，申請長照喘息服務。</p></div>
+                        <div class="bg-white p-3 rounded shadow-sm"><h5 class="font-bold text-orange-700 text-sm">3. 接納負面情緒</h5><p class="text-xs text-gray-600 mt-1">不需要隨時都要「堅強」，展現脆弱也是一種療癒。</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Insurance -->
+        <section id="insurance" class="space-y-12 py-10 bg-gradient-to-b from-gray-50 to-white rounded-3xl p-6 md:p-10 border border-gray-200 mt-10">
+            <div class="text-center mb-10">
+                <h3 class="text-4xl font-extrabold text-teal-700">癌症保險請領與爭議</h3>
+                <p class="mt-3 text-gray-600 text-lg">盤點您的資源：從社會保險的基本保障，到商業保險的理賠攻略。</p>
+            </div>
+            <div>
+                <h4 class="text-2xl font-bold text-blue-900 mb-6 flex items-center border-l-4 border-red-500 pl-4">3. 保險爭議與醫療現場深度解析</h4>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                        <h4 class="text-xl font-bold text-gray-800 mb-4 text-center">癌症保險理賠爭議處理結果分析</h4>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="insurancePieChart"></canvas>
+                        </div>
+                        <div class="mt-4 text-xs text-gray-500 bg-gray-50 p-3 rounded text-center">數據來源：參考金融消費評議中心歷年統計年報趨勢</div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-2xl shadow-md border-l-4 border-red-500">
+                            <h4 class="text-lg font-bold text-red-700 flex items-center"><span class="text-2xl mr-2">⚠️</span> 核心爭議：「住院必要性」</h4>
+                            <p class="mt-2 text-sm text-gray-700">保險主張化療不需住院；但病患需住院才能啟動實支實付支付高額自費藥。</p>
+                        </div>
+                        <div class="bg-teal-50 p-6 rounded-2xl border border-teal-100">
+                            <h4 class="font-bold text-teal-800 mb-2">💡 我們可以怎麼做？</h4>
+                            <ul class="list-disc list-inside text-sm text-teal-700 space-y-1">
+                                <li><strong>詳載病歷：</strong>請醫師紀錄副作用 (如劇烈嘔吐) 需住院觀察。</li>
+                                <li><strong>檢視條款：</strong>確認保單是否有「門診腫瘤治療」條款。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reflection -->
+        <section id="reflection" class="bg-gradient-to-r from-amber-50 to-orange-50 rounded-3xl p-8 md:p-12 shadow-inner border border-white mt-10">
+            <div class="text-center max-w-4xl mx-auto mb-10">
+                <h3 class="text-3xl font-bold text-amber-800 mb-4">生命洗禮後的蛻變：<br><span class="text-xl md:text-2xl font-normal text-amber-700">從「陪病家屬」視角重定義工作與人生</span></h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-2xl shadow-md border-t-4 border-yellow-400 hover:shadow-lg transition">
+                    <div class="text-4xl mb-4 text-center">☀️</div>
+                    <h4 class="text-lg font-bold text-gray-800 text-center mb-3">生活態度：轉念</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed text-justify">以前面對工作挫折難免抱怨，經歷過生死交關的醫療現場後，才明白「能為工作煩惱，其實是一種凡人的幸福」。</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-md border-t-4 border-blue-400 hover:shadow-lg transition">
+                    <div class="text-4xl mb-4 text-center">🛡️</div>
+                    <h4 class="text-lg font-bold text-gray-800 text-center mb-3">工作態度：謹慎</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed text-justify">深知一個疏忽可能影響家人一生。回到職場，我將這份「高規格的謹慎」帶入業務工作。專業與嚴謹不再是要求，而是對生命的敬重。</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-md border-t-4 border-pink-400 hover:shadow-lg transition">
+                    <div class="text-4xl mb-4 text-center">🤝</div>
+                    <h4 class="text-lg font-bold text-gray-800 text-center mb-3">新思維：連結</h4>
+                    <p class="text-sm text-gray-600 leading-relaxed text-justify">走過那段焦慮無助的家屬之路，我更能深刻同理客戶的猶豫。現在的我，更是站在客戶身邊的「陪伴者」。</p>
+                </div>
+            </div>
+            <div class="mt-10 text-center">
+                <span class="inline-block bg-white px-6 py-3 rounded-full text-amber-800 font-bold shadow-sm border border-amber-200">「工作不再只是為了生計，而是修練心性、傳遞價值的道場。」</span>
+            </div>
+        </section>
+
+        <!-- AI Tools -->
+        <section id="ai-tools" class="bg-gradient-to-br from-indigo-50 to-pink-50 rounded-3xl p-6 md:p-10 shadow-inner border border-white mt-10">
+            <div class="text-center mb-8 relative">
+                <h3 class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-indigo-600">AI 與試算助手</h3>
+                <p class="text-gray-600 mt-2">科技輔助，讓照護更輕鬆、權益更清晰。</p>
+                <!-- Manual Key Config Toggle (For users if Secret is not set) -->
+                <button onclick="toggleApiKeyConfig()" class="absolute right-0 top-0 text-gray-400 hover:text-gray-600 text-xs flex items-center gap-1 transition-colors border border-gray-300 px-2 py-1 rounded bg-white">⚙️ 設定金鑰</button>
+            </div>
+
+            <div id="api-key-config" class="max-w-xl mx-auto mb-8 bg-white p-4 rounded-xl shadow border border-gray-200 transition-all duration-300" style="display: none;">
+                <h4 class="text-sm font-bold text-gray-700 mb-2">⚙️ 設定 API Key (若系統未自動載入)</h4>
+                <div class="flex gap-2">
+                    <input type="password" id="api-key-input" placeholder="Google Gemini API Key" class="flex-1 border border-gray-300 rounded px-3 py-1 text-sm">
+                    <button onclick="saveApiKey()" class="bg-gray-800 text-white text-xs px-3 py-1 rounded">儲存</button>
+                </div>
+                <p class="text-[10px] text-gray-400 mt-1">*金鑰將儲存在瀏覽器中。</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Chat -->
+                <div class="bg-white rounded-2xl shadow-lg flex flex-col h-[600px] overflow-hidden border border-gray-100">
+                    <div class="bg-indigo-600 p-4 text-white"><h4 class="font-bold">💬 衛教與陪伴助手</h4></div>
+                    <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4 bg-gray-50 text-sm">
+                        <div class="bg-indigo-100 text-indigo-800 rounded-lg rounded-tl-none p-3 max-w-[90%] shadow-sm">您好！關於「住院必要性」或「第3期治療」有任何疑惑嗎？</div>
+                    </div>
+                    <div class="p-4 bg-white border-t border-gray-100 flex gap-2">
+                        <input type="text" id="chat-input" placeholder="輸入問題..." class="flex-1 border border-gray-300 rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <button onclick="sendChatMessage()" class="bg-indigo-600 text-white rounded-full w-10 h-10 flex items-center justify-center">➤</button>
+                    </div>
+                </div>
+
+                <!-- Nutrition -->
+                <div class="bg-white rounded-2xl shadow-lg flex flex-col h-[600px] overflow-hidden border border-gray-100">
+                    <div class="bg-pink-500 p-4 text-white"><h4 class="font-bold">🥗 飲食調理師</h4></div>
+                    <div class="p-6 flex-1 flex flex-col overflow-y-auto">
+                        <div class="space-y-4 mb-6">
+                            <label class="block text-sm font-medium text-gray-700">選擇副作用：</label>
+                            <select id="symptom-select" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                                <option value="噁心嘔吐">噁心嘔吐</option>
+                                <option value="食慾不振">食慾不振</option>
+                                <option value="白血球低下">白血球低下</option>
+                                <option value="骨質疏鬆">骨質疏鬆預防</option>
+                            </select>
+                            <button onclick="generateRecipe()" id="recipe-btn" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-2 px-4 rounded-lg shadow-sm text-sm">✨ 生成食譜</button>
+                        </div>
+                        <div id="recipe-result" class="flex-1 bg-pink-50 rounded-xl p-4 text-sm text-gray-700 border border-pink-100 overflow-y-auto"></div>
+                    </div>
+                </div>
+
+                <!-- Calculator -->
+                <div class="bg-white rounded-2xl shadow-lg flex flex-col h-[600px] overflow-hidden border border-gray-100">
+                    <div class="bg-teal-600 p-4 text-white"><h4 class="font-bold">🧮 勞保給付試算</h4></div>
+                    <div class="p-6 flex-1 overflow-y-auto space-y-4">
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">1. 月投保薪資</label>
+                                <select id="salary-grade" class="w-full border border-gray-300 rounded px-3 py-2 text-sm bg-gray-50">
+                                    <option value="27470">27,470 元 (基本工資)</option>
+                                    <option value="45800">45,800 元 (最高級)</option>
+                                </select>
+                            </div>
+                            <div class="p-3 bg-teal-50 rounded border border-teal-100">
+                                <h5 class="text-xs font-bold text-teal-800 mb-2">A. 傷病給付 (住院補償)</h5>
+                                <label class="block text-xs text-gray-600 mb-1">住院天數:</label>
+                                <input type="number" id="hospital-days" value="0" min="0" class="w-full border border-gray-300 rounded px-2 py-1 text-sm mb-2">
+                            </div>
+                            <div class="p-3 bg-blue-50 rounded border border-blue-100">
+                                <h5 class="text-xs font-bold text-blue-800 mb-2">B. 失能給付</h5>
+                                <label class="block text-xs text-gray-600 mb-1">失能項目:</label>
+                                <select id="disability-type" class="w-full border border-gray-300 rounded px-2 py-1 text-sm">
+                                    <option value="0">無</option>
+                                    <option value="160">雙側乳腺全切除 (160日)</option>
+                                    <option value="100">單側乳腺全切除 (60日)</option>
+                                </select>
+                            </div>
+                            <button onclick="calculateLaborInsurance()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 rounded shadow text-sm">開始試算</button>
+                        </div>
+                        <div id="calc-result" class="hidden bg-gray-100 rounded p-4 border border-gray-200">
+                             <table class="w-full text-xs calc-table">
+                                 <tbody>
+                                     <tr><td class="text-teal-700 font-bold">傷病給付</td><td class="text-right font-bold text-teal-700 font-mono" id="res-injury">-</td></tr>
+                                     <tr><td class="text-blue-700 font-bold">失能給付</td><td class="text-right font-bold text-blue-700 font-mono" id="res-disability">-</td></tr>
+                                     <tr class="bg-gray-200"><td class="font-bold">總計預估</td><td class="text-right font-bold text-lg font-mono" id="res-total">-</td></tr>
+                                 </tbody>
+                             </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center text-gray-400 text-sm py-8">
+            <p>簡報製作參考：臺北醫學大學附設醫院杜世興醫師著作《台灣女性乳癌白皮書》</p>
+        </footer>
+    </main>
+
+    <script>
+        function downloadPage() {
+            const htmlContent = document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], {type: 'text/html'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = '乳癌治療與心路歷程.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Logic to retrieve API Key (Priority: Streamlit Injection > Local Storage)
+        function getApiKey() {
+            if (window.Config && window.Config.apiKey) {
+                return window.Config.apiKey;
+            }
+            return localStorage.getItem('gemini_api_key') || "";
+        }
+
+        const configDiv = document.getElementById('api-key-config');
+        if (getApiKey()) {
+             if(configDiv) configDiv.style.display = 'none';
+        }
+
+        function toggleApiKeyConfig() {
+            configDiv.style.display = (configDiv.style.display === 'none') ? 'block' : 'none';
+        }
+
+        function saveApiKey() {
+            const keyInput = document.getElementById('api-key-input').value.trim();
+            if (keyInput) {
+                localStorage.setItem('gemini_api_key', keyInput);
+                alert("API Key 已儲存！");
+                configDiv.style.display = 'none';
+            }
+        }
+
+        async function generateContent(prompt, systemInstruction = "") {
+            const apiKey = getApiKey();
+            if (!apiKey) {
+                alert("請先設定 API Key (可使用設定按鈕，或由系統管理員後台配置)");
+                configDiv.style.display = 'block';
+                return "請設定 API Key...";
+            }
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
+                return data.candidates?.[0]?.content?.parts?.[0]?.text || "抱歉，無法回答。";
+            } catch (error) {
+                return "連線錯誤，請稍後再試。";
+            }
+        }
+
+        async function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const messages = document.getElementById('chat-messages');
+            const userText = input.value.trim();
+            if (!userText) return;
+
+            messages.innerHTML += `<div class="flex items-start justify-end"><div class="bg-indigo-600 text-white rounded-lg rounded-tr-none p-3 max-w-[85%] shadow-sm">${userText}</div></div>`;
+            input.value = '';
+            messages.scrollTop = messages.scrollHeight;
+
+            const loadingId = 'loading-' + Date.now();
+            messages.innerHTML += `<div id="${loadingId}" class="flex items-start"><div class="bg-indigo-100 text-indigo-800 rounded-lg rounded-tl-none p-3 shadow-sm typing-indicator"><span></span><span></span><span></span></div></div>`;
+            messages.scrollTop = messages.scrollHeight;
+
+            const systemPrompt = "你是一位專業、溫暖的乳癌衛教助手。請用繁體中文回答。";
+            const aiResponse = await generateContent(userText, systemPrompt);
+
+            document.getElementById(loadingId).remove();
+            messages.innerHTML += `<div class="flex items-start"><div class="bg-indigo-100 text-indigo-800 rounded-lg rounded-tl-none p-3 max-w-[85%] shadow-sm prose prose-sm">${marked.parse(aiResponse)}</div></div>`;
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        document.getElementById('chat-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') sendChatMessage();
+        });
+
+        async function generateRecipe() {
+            const symptom = document.getElementById('symptom-select').value;
+            const resultDiv = document.getElementById('recipe-result');
+            const btn = document.getElementById('recipe-btn');
+            
+            btn.disabled = true;
+            btn.innerHTML = '正在分析...';
+            
+            const prompt = `乳癌病患目前有「${symptom}」副作用。請推薦2道台灣家常料理。`;
+            const systemPrompt = "你是一位臨床營養師。請用繁體中文回答。";
+            
+            const aiResponse = await generateContent(prompt, systemPrompt);
+            resultDiv.innerHTML = `<div class="prose prose-sm prose-pink text-gray-700">${marked.parse(aiResponse)}</div>`;
+            btn.disabled = false;
+            btn.innerHTML = '✨ 生成食譜';
+        }
+
+        function calculateLaborInsurance() {
+            const salary = parseInt(document.getElementById('salary-grade').value);
+            const hospitalDays = parseInt(document.getElementById('hospital-days').value) || 0;
+            const disabilityDays = parseInt(document.getElementById('disability-type').value) || 0;
+            const dailySalary = salary / 30;
+            let injuryBenefit = (hospitalDays >= 4) ? Math.round((dailySalary * 0.5) * (hospitalDays - 3)) : 0;
+            const disabilityBenefit = Math.round(dailySalary * disabilityDays);
+            const total = injuryBenefit + disabilityBenefit;
+            
+            document.getElementById('res-injury').innerText = injuryBenefit.toLocaleString() + " 元";
+            document.getElementById('res-disability').innerText = disabilityBenefit.toLocaleString() + " 元";
+            document.getElementById('res-total').innerText = total.toLocaleString() + " 元";
+            document.getElementById('calc-result').classList.remove('hidden');
+        }
+
+        // Charts Initialization
+        Chart.register(ChartDataLabels);
+        const commonTooltip = { callbacks: { title: function(items) { const label = items[0].chart.data.labels[items[0].dataIndex]; return Array.isArray(label) ? label.join(' ') : label; } } };
+        const percentDatalabels = { color: '#fff', font: { weight: 'bold', size: 12 }, formatter: (value, ctx) => { let sum = 0; ctx.chart.data.datasets[0].data.map(data => sum += data); return (value*100 / sum).toFixed(1)+"%"; } };
+
+        new Chart(document.getElementById('subtypesDoughnutChart'), {
+            type: 'doughnut',
+            data: { labels: ['管腔 A 型', '管腔 B 型', 'HER2 陽性', '三陰性'], datasets: [{ data: [60, 20, 10, 10], backgroundColor: ['#ec4899', '#a855f7', '#2563eb', '#4b5563'], borderWidth: 2, borderColor: '#ffffff' }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } }, tooltip: commonTooltip, datalabels: percentDatalabels } }
+        });
+
+        new Chart(document.getElementById('incidenceTrendChart'), {
+            type: 'bar',
+            data: { labels: ['2017', '2018', '2019', '2020', '2021'], datasets: [{ label: '發生人數', data: [13965, 14217, 14856, 15259, 15448], backgroundColor: '#f472b6', borderRadius: 4 }] },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { display: false }, x: { grid: { display: false } } }, plugins: { legend: { display: false }, datalabels: { anchor: 'end', align: 'top', color: '#db2777', font: { size: 10, weight: 'bold' } } } }
+        });
+
+        new Chart(document.getElementById('ageDistChart'), {
+            type: 'bar',
+            data: { labels: ['<35歲', '35-44歲', '45-69歲', '70歲+'], datasets: [{ label: '佔比', data: [8, 15, 60, 17], backgroundColor: ['#ddd6fe', '#c084fc', '#ec4899', '#e879f9'], borderRadius: 4 }] },
+            options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: { x: { display: false }, y: { grid: { display: false } } }, plugins: { legend: { display: false }, datalabels: { color: '#1f2937', anchor: 'end', align: 'end', formatter: (val) => val + '%' } } }
+        });
+
+        new Chart(document.getElementById('stressChart'), {
+            type: 'polarArea',
+            data: { labels: ['復發恐懼', '身體形象', '家庭責任', '經濟壓力', '無助感'], datasets: [{ data: [9, 8, 7, 6, 8], backgroundColor: ['rgba(239, 68, 68, 0.6)', 'rgba(236, 72, 153, 0.6)', 'rgba(245, 158, 11, 0.6)', 'rgba(16, 185, 129, 0.6)', 'rgba(59, 130, 246, 0.6)'] }] },
+            options: { responsive: true, maintainAspectRatio: false, scales: { r: { ticks: { display: false, backdropColor: 'transparent' } } }, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10 } }, datalabels: { display: false } } }
+        });
+
+        new Chart(document.getElementById('insurancePieChart'), {
+            type: 'pie',
+            data: { labels: ['賠付/和解', '維持拒賠', '撤回或其他'], datasets: [{ data: [45, 40, 15], backgroundColor: ['#14b8a6', '#ef4444', '#94a3b8'], borderWidth: 1 }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } }, tooltip: commonTooltip, datalabels: percentDatalabels } }
+        });
+    </script>
+</body>
+</html>
